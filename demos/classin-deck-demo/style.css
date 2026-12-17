@@ -1,0 +1,66 @@
+/* style.css — 这一套稿子的版式与颜色（每套只写这里 + index.html + main.js）
+   画布 1920×1080；安全边距：左右 120、上 84、下 64；12 栏、栏距 32（栏宽 116.67）。
+   字号阶梯：封面 204 / 大句 116 / 章节 74 / 问句 38 / 正文 26–30 / 注释 20。
+   主题：Classin 企培（默认）。要换业务线风格，只在 :root 覆写 --leaf / --accent 与下面的背景渐变。 */
+
+body[data-tone="dark"] {
+  background:
+    radial-gradient(1200px 800px at 78% 18%, #0a3d2b 0%, transparent 62%),
+    radial-gradient(900px 700px at 8% 96%, #06261a 0%, transparent 60%),
+    #02120d;
+}
+body[data-tone="light"] {
+  background:
+    radial-gradient(1100px 760px at 84% 10%, #dff0dc 0%, transparent 62%),
+    radial-gradient(800px 640px at 4% 96%, #e8f3e2 0%, transparent 60%),
+    #f4f7ee;
+}
+
+/* 稿名：左上角固定位，高 34，距左 120 / 上 72 */
+.logo { position: absolute; left: 120px; top: 72px; margin: 0; font: 700 26px/34px var(--sans); letter-spacing: .01em; color: var(--accent); }
+body[data-tone="light"] .logo { color: var(--forest); }
+
+/* 每一页都是绝对铺满的版面 */
+.p { position: absolute; inset: 0; padding: 146px 120px 64px; display: flex; flex-direction: column; }
+
+/* 常见字阶 */
+.eyebrow { margin: 0 0 28px; font: 600 24px/1 var(--sans); letter-spacing: .22em; color: var(--accent); }
+body[data-tone="light"] .eyebrow { color: #0a9a4c; }
+h1 { margin: 0; font: 800 204px/1.08 var(--serif); letter-spacing: -.01em; }
+.h2 { margin: 0 0 30px; font: 700 74px/1.28 var(--serif); }
+.q { margin: 0 0 56px; font: 400 38px/1.6 var(--sans); color: #c9ddd1; max-width: 1320px; }
+body[data-tone="light"] .q { color: var(--soft); }
+.sub { margin: 44px 0 0; font: 400 40px/1.5 var(--sans); color: #c9ddd1; }
+.sign { margin: 26px 0 0; font: 500 26px/1.6 var(--mono); color: #9fc2b0; }
+body[data-tone="light"] .sign { color: var(--soft); }
+.lead { margin: 0 0 52px; font: 400 30px/1.7 var(--sans); color: #c9ddd1; }
+.big { margin: 0; font: 700 128px/1.25 var(--serif); max-width: 1500px; }
+.note { margin: 48px 0 0; font: 500 28px/1.7 var(--mono); color: #9fc2b0; }
+
+/* 封面：左对齐，标题最多两行 */
+.cover { justify-content: center; padding-top: 84px; }
+.cover .sub { max-width: 1400px; }
+
+/* 三张卡：12 栏里的 4+4+4 */
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.cards li { display: grid; gap: 14px; padding: 34px 34px 38px; border-radius: 22px; background: #ffffff0d; box-shadow: inset 0 0 0 1px #ffffff1c; }
+body[data-tone="light"] .cards li { background: #ffffffb3; box-shadow: inset 0 0 0 1px #013a2814; }
+.cards b { font: 700 44px/1.2 var(--sans); letter-spacing: .01em; }
+.cards span { font: 400 26px/1.65 var(--sans); color: #a9c6b8; }
+body[data-tone="light"] .cards span { color: var(--soft); }
+
+/* 三个动作：等宽横排，到拍点亮 */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 10px; }
+.step { display: grid; gap: 18px; align-content: start; min-height: 300px; padding: 34px 32px; border-radius: 22px; background: #ffffff0a; box-shadow: inset 0 0 0 1px #ffffff1a; }
+.step b { font: 600 22px/1 var(--mono); color: var(--accent); letter-spacing: .08em; }
+.step span { font: 400 30px/1.55 var(--sans); }
+
+/* 收尾 */
+.end { justify-content: center; gap: 10px; }
+/* 数字滚动：Stage.count 写 #stat 的 textContent */
+.statline { display: flex; align-items: baseline; gap: 18px; margin: 40px 0 0; font: 500 28px/1.4 var(--sans); color: #9fc2b0; }
+.statline b { font: 800 96px/1 var(--serif); color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* 页脚左右注释 */
+.foot { position: absolute; left: 120px; right: 120px; bottom: 38px; display: flex; justify-content: space-between; font: 400 20px/1.4 var(--sans); color: #86a898; }
+body[data-tone="light"] .foot { color: var(--soft); }

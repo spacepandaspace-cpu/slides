@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网页演示稿模板 · classin-deck</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-tone="dark">
+<div id="stage">
+  <p class="logo">Classin</p>
+
+  <!-- 0 封面 -->
+  <section class="p cover" data-b="0">
+    <p class="eyebrow" data-c="封面.眉标"></p>
+    <h1 class="lift" data-c="封面.标题"></h1>
+    <p class="sub" data-c="封面.副题"></p>
+    <p class="sign" data-c="封面.署名"></p>
+  </section>
+
+  <!-- 1–4 问题：主句 + 三张卡逐拍出现 -->
+  <section class="p problem" data-b="1-4">
+    <h2 class="h2 lift" data-c="问题.标题"></h2>
+    <p class="q" data-c="问题.说"></p>
+    <ol class="cards">
+      <li data-b="2"><b data-c="问题.三条.0.名"></b><span data-c="问题.三条.0.说"></span></li>
+      <li data-b="3"><b data-c="问题.三条.1.名"></b><span data-c="问题.三条.1.说"></span></li>
+      <li data-b="4"><b data-c="问题.三条.2.名"></b><span data-c="问题.三条.2.说"></span></li>
+    </ol>
+  </section>
+
+  <!-- 5–8 做法：标题拍 + 三个动作各一拍 -->
+  <section class="p method" data-b="5-8">
+    <h2 class="h2" data-c="做法.标题"></h2>
+    <p class="lead" data-c="做法.说明"></p>
+    <div class="steps">
+      <div class="step" data-b="6"><b>01</b><span data-c="做法.步骤.0"></span></div>
+      <div class="step" data-b="7"><b>02</b><span data-c="做法.步骤.1"></span></div>
+      <div class="step" data-b="8"><b>03</b><span data-c="做法.步骤.2"></span></div>
+    </div>
+  </section>
+
+  <!-- 9+ 收尾 -->
+  <section class="p end" data-b="9+">
+    <h2 class="big lift" data-c="收尾.标题"></h2>
+    <p class="statline"><b id="stat">0</b><span>× 1080 画布</span></p>
+    <p class="note" data-c="收尾.落款"></p>
+  </section>
+
+  <footer class="foot">
+    <span data-c="页脚.左"></span>
+    <span data-c="页脚.右"></span>
+  </footer>
+</div>
+<script src="content.js"></script>
+<script src="kit.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
